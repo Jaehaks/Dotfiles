@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "blockReadsOutsideWorkingDirectories": true
+  },
+  "model": "opus",
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.cmd"
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high",
+      "autoCompactWindow": 400000
+    }
+  },
+  "autoUpdatesChannel": "latest",
+  "plansDirectory": "./plans",
+  "tui": "fullscreen",
+  "theme": "dark",
+  "wheelScrollAccelerationEnabled": false,
+  "agentPushNotifEnabled": true
+}
