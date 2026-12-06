@@ -12,7 +12,8 @@ end
 ---@return paths table file list includes selected file
 local selected_url = ya.sync(function()
 	local tabs = cx.tabs
-	local hovered = tostring(cx.active.current.hovered.url)
+	local h = cx.active.current.hovered -- nil when the directory is empty
+	local hovered = h and tostring(h.url)
 
 	local raw_paths = {}
 	local paths = {}
@@ -35,7 +36,7 @@ local selected_url = ya.sync(function()
 	local len_path = #paths
 
 	-- if only one path is selected, add hovered files to the list
-	if len_path == 1 then
+	if len_path == 1 and hovered then
 		if paths[1] ~= hovered then
 			table.insert(paths, hovered)
 		end
@@ -61,7 +62,7 @@ return {
 							:stdin(Command.INHERIT)
 							:stdout(Command.INHERIT)
 							:stderr(Command.INHERIT)
-							:spawn():wait()
+							:status()
 		_permit:drop()
 		if not status then
 			return info("Diff Error : Failed to run diff (code : " .. tostring(err) .. ")")
