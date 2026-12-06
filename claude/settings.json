@@ -1,11 +1,23 @@
 {
   "permissions": {
+	  "deny": [
+		  "Read(~/.ssh/**)",
+		  "Read(~/.npmrc)",
+		  "Read(~/.pypirc)",
+		  "Read(~/._netrc)",
+		  "Read(~/.claude/.credentials.json)",
+		  "Read(~/.Appdata/**)",
+		  "Read(**/.env)",
+		  "Read(**/.env.*)",
+		  "Read(**/*.kdbx)",
+		  "Read(**/*.pem)",
+		  "Read(**/*.pfx)"
+	]
+  },
+  "env": {
+	  "CLAUDE_CODE_TMPDIR": "~/Desktop/ClaudeTemp"
   },
   "model": "opus",
-  "statusLine": {
-    "type": "command",
-    "command": "~/.claude/statusline.cmd"
-  },
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "high",
@@ -17,5 +29,9 @@
   "tui": "fullscreen",
   "theme": "dark",
   "wheelScrollAccelerationEnabled": false,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.cmd"
+  }
 }
