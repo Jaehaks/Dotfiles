@@ -25,13 +25,13 @@ hash = "5b2fbef7d1513ce38ff72623a071a5e"
 
 [[plugin.deps]]
 use = "boydaihungst/file-extra-metadata"
-rev = "8bb639d"
-hash = "8c5f14c09c981a496afaab5184e4aa08"
+rev = "98baba6"
+hash = "c5292f37d73d0a8f301cc138a51baedf"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:types"
-rev = "3d25b67"
-hash = "682e8f7d6c3530d8eb42ff9d8f3fcad4"
+rev = "97fc4fe"
+hash = "d368d5a6a72657e1c0e7ee7340dcea8c"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:smart-enter"
