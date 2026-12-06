@@ -296,12 +296,13 @@ rules = [
 # : git.yazi {{{
 
 [git]
-modified_sign  = "M"
-added_sign     = "A"
-untracked_sign = "?"
 ignored_sign   = "-"
+untracked_sign = "?"
+unstaged_sign  = "M" # modified tracking file
+staged_sign    = "A" # git added tracking file [MT]
+added_sign     = "A" # git added new file [A]
 deleted_sign   = "D"
-updated_sign   = "U"
+updated_sign   = "U" # updated but unmerged / rebased
 
 # : }}}
 
