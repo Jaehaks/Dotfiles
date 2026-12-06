@@ -19,8 +19,8 @@ local selected_url = ya.sync(function()
 
 	-- get selected file list in all tabs
 	for _, tab in ipairs(tabs) do -- cx.tabs can be used with ipairs(), not pairs()
-		for _, path in pairs(tab.selected) do
-			raw_paths[#raw_paths + 1] = tostring(path)
+		for _, file in pairs(tab.selected) do
+			raw_paths[#raw_paths + 1] = tostring(file.url)
 		end
 	end
 
@@ -47,25 +47,25 @@ end)
 return {
 	entry = function()
 		local paths = selected_url()
-		local len_paths = #paths
 
-		if not len_paths or len_paths ~= 2 then
-			info('Diff Error : ' .. len_paths .. ' file(s) are selected, choose only 2 files')
+		if #paths ~= 2 then
+			info('Diff Error : ' .. #paths .. ' file(s) are selected, choose only 2 files')
 			return
 		end
 
 		local _permit = ui.hide()
 		-- use INHERIT as stdin/stdout/stderr for interactive app like nvim
 		local status, err = Command("nvim"):arg("-d")
-						 	:arg(paths[1]):arg(paths[2])
+						 	-- :arg(paths[1]):arg(paths[2])
+						 	:arg(paths)
 							:stdin(Command.INHERIT)
 							:stdout(Command.INHERIT)
 							:stderr(Command.INHERIT)
 							:spawn():wait()
-		if not status then
-			return info("Diff Error : Failed to run diff (code : " .. err .. ")")
-		end
 		_permit:drop()
+		if not status then
+			return info("Diff Error : Failed to run diff (code : " .. tostring(err) .. ")")
+		end
 		ya.emit('escape', {visual = true, select = true})
 	end,
 }
