@@ -1,6 +1,6 @@
 -- get cwd
 local state = ya.sync(function()
-	return cx.active.current.cwd
+	return tostring(cx.active.current.cwd)
 end)
 
 -- fail message
@@ -24,8 +24,8 @@ end
 local entry = function(_, args)
 
 	-- hide yazi
-	local _permit = ya.hide()
-	local cwd = tostring(state())
+	local _permit = ui.hide()
+	local cwd = state()
 
 	local child, err = Command('logfzf.cmd')
 					   :cwd(cwd)

@@ -1,6 +1,6 @@
 -- get cwd
 local state = ya.sync(function()
-	return cx.active.current.cwd
+	return tostring(cx.active.current.cwd)
 end)
 
 -- fail message
@@ -35,7 +35,7 @@ local entry = function(_, job)
 
 	-- hide yazi
 	local _permit = ui.hide()
-	local cwd = tostring(state())
+	local cwd = state()
 	local cmd = ''
 
 	-- fg.cmd must be in system path

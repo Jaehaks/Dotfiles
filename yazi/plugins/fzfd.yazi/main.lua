@@ -1,5 +1,5 @@
 local state = ya.sync(function()
-	return cx.active.current.cwd
+	return tostring(cx.active.current.cwd)
 end)
 
 local function fail(s, ...)
@@ -8,7 +8,7 @@ end
 
 local function entry()
 	local _permit = ui.hide()
-	local cwd = tostring(state())
+	local cwd = state()
 
 	local child_fd, err_fd =
 		Command("fd")
