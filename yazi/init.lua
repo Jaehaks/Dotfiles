@@ -18,6 +18,9 @@ end
 -- show original path of symbolic link in the status line (for 'show_symlink' = false)
 function Status:name()
 	local h = self._tab.current.hovered
+	if not h then -- empty directory has no hovered file
+		return ui.Line("")
+	end
 	local linked = ""
 	if h.link_to ~= nil then
 		linked = " 󰜴 " .. tostring(h.link_to)
