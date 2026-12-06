@@ -10,13 +10,13 @@ hash = "da4534745930e827a44d4585bbd965eb"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:git"
-rev = "3d25b67"
-hash = "34f9d185853feb314d567f9cac5ad7ae"
+rev = "97fc4fe"
+hash = "347cc6b190eb0c2fd60513cc7ae37412"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:mime-ext"
-rev = "3d25b67"
-hash = "1eb6f0887d52abb365c7dd9ed4b349da"
+rev = "97fc4fe"
+hash = "b9b3ba0d1e0067fa0b729db184b85fdd"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:toggle-pane"

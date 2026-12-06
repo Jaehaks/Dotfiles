@@ -138,8 +138,9 @@ prepend_fetchers = [
 fetchers = [
 	# Mimetype -- use local/remote from mime-ext plugins
 	{ url = "*/",         run = "mime.dir",    prio = "high", group = "mime" },
-	{ url = "local://*",  run = "mime-ext.local",  prio = "high", group = "mime" }, # plugins - mime-ext.yazi
-	{ url = "remote://*", run = "mime-ext.remote", prio = "high", group = "mime" }, # plugins - mime-ext.yazi
+	{ url = "local://*",  run = "mime.local",  prio = "high", group = "mime" },
+	{ url = "trash://*",  run = "mime.trash",  prio = "high", group = "mime" },
+	{ url = "remote://*", run = "mime.remote", prio = "high", group = "mime" },
 ]
 
 spotters = [
