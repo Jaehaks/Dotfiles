@@ -1,6 +1,5 @@
 {
   "permissions": {
-    "blockReadsOutsideWorkingDirectories": true
   },
   "model": "opus",
   "statusLine": {
