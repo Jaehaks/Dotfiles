@@ -8,7 +8,8 @@ local function info(content)
 end
 
 local hovered_url = ya.sync(function()
-	return tostring(cx.active.current.hovered.url)
+	local h = cx.active.current.hovered -- nil when the directory is empty
+	return h and tostring(h.url)
 end)
 
 return {
@@ -26,10 +27,10 @@ return {
 							:stdin(Command.INHERIT)
 							:stdout(Command.INHERIT)
 							:stderr(Command.INHERIT)
-							:spawn():wait()
+							:status()
+		_permit:drop() -- restore yazi before showing error
 		if not status then
-			return info("Nvim Error : Failed to run nvim (code : " .. err .. ")")
+			return info("Nvim Error : Failed to run nvim (code : " .. tostring(err) .. ")")
 		end
-		_permit:drop()
 	end,
 }
