@@ -1,4 +1,4 @@
---- @since 26.1.22
+--- @since 26.9.1
 
 --- set or get state
 local state = ya.sync(function(state, value)

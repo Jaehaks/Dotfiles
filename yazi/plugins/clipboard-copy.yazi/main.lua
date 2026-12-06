@@ -1,4 +1,4 @@
---- @since 25.5.31
+--- @since 26.9.1
 
 -- get select files
 ---@return table paths selected items or a hovered item

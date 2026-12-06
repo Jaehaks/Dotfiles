@@ -1,4 +1,4 @@
---- @since 26.8.15
+--- @since 26.9.1
 --- requirements : mupdf
 
 local M = {}

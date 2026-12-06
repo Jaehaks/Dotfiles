@@ -1,3 +1,5 @@
+--- @since 26.9.1
+
 local selected_files = ya.sync(function()
 	local tab, paths = cx.active, {}
 	for _, u in pairs(tab.selected) do

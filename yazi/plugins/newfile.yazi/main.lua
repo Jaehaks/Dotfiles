@@ -1,3 +1,5 @@
+--- @since 26.9.1
+
 local get_cwd = ya.sync(function (state) --  to make async function
 	local h = cx.active.current.cwd
 	return tostring(h)

@@ -1,3 +1,5 @@
+--- @since 26.9.1
+
 --- show error information
 local function info(content)
 	return ya.notify {

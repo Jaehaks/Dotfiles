@@ -1,4 +1,4 @@
---- @since 26.8.15
+--- @since 26.9.1
 
 --- update git status message
 local update_git_state = ya.sync(function(state, status)

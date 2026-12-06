@@ -1,3 +1,5 @@
+--- @since 26.9.1
+
 local state = ya.sync(function()
 	return tostring(cx.active.current.cwd)
 end)

@@ -1,4 +1,4 @@
---- @since 25.5.31
+--- @since 26.9.1
 --- @sync entry
 
 local info = function (txt)
