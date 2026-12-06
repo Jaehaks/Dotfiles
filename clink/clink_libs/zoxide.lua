@@ -49,6 +49,8 @@ end
 local function __zoxide_add(dir)
   -- To avoid \" from the last backslash
   local cur_dir = dir:gsub('^(.-)\\*$', '%1') -- remove the last backslash and remain captured %1 in ().
+  -- zoxide stores path as it is, so 'c:\' and 'C:\' are duplicated. Normalize drive letter to uppercase.
+  cur_dir = cur_dir:gsub('^%a:', string.upper)
   os.execute('start "" /b zoxide add "' .. cur_dir .. '" >nul 2>nul')
 end
 

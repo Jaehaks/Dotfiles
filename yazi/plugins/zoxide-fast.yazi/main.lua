@@ -41,7 +41,8 @@ local function setup(self, opts)
 	if opts.update_db then
 		-- whenever 'cd' occurs in yazi (ps.sub is sync)
 		ps.sub("cd", function()
-			local cwd = get_cwd()
+			-- zoxide stores path as it is, so 'c:\' and 'C:\' are duplicated. Normalize drive letter to uppercase.
+			local cwd = get_cwd():gsub('^%a:', string.upper)
 			ya.async(function()
 				-- add cwd to db asynchronously
 				local output, _ = Command("zoxide"):arg({ "add", cwd }):output()
