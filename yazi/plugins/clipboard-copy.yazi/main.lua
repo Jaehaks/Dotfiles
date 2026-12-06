@@ -7,12 +7,13 @@ local selected_or_hovered = ya.sync(function()
 
 	-- get selected files
 	for _, u in pairs(cx.active.selected) do
-		paths[#paths + 1] = tostring(u)
+		paths[#paths + 1] = tostring(u.url)
 	end
 
 	-- if anything is selected, select hovered file
-	if #paths == 0 and cx.active.current.hovered then
-		paths[1] = tostring(cx.active.current.hovered.url)
+	local hover = cx.active.current.hovered
+	if #paths == 0 and hover then
+		paths[1] = tostring(hover.url)
 	end
 	return paths
 end)
@@ -50,6 +51,7 @@ return {
 				return info("No file selected", 'warn')
 			end
 
+			info(urls[1])
 			-- copy command
 			local status, err = Command("cb"):arg("copy"):arg(urls):spawn():wait()
 			if status or status.success then
