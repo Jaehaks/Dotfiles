@@ -37,6 +37,7 @@ local function entry()
 	local folder      = cx.active.current
 	local filelist    = folder.files
 	local hovered     = folder.hovered
+	if not hovered then return end -- empty directory has no hovered file
 	local hovered_ext = get_ext(hovered)
 
 	local init_pos = folder.cursor
