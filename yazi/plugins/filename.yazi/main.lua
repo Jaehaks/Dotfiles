@@ -1,3 +1,5 @@
+--- @since 26.9.1
+
 local M = {}
 
 function M:peek(job)
@@ -21,7 +23,7 @@ function M:peek(job)
 		text = ui.Text(string.format("Failed to start `%s`, error: %s", cmd, code))
 	end
 
-	ya.preview_widgets(job, { text:area(job.area):wrap(ui.Text.WRAP) })
+	ya.preview_widget(job, text:area(job.area):wrap(ui.Wrap.YES))
 end
 
 function M:seek() end
