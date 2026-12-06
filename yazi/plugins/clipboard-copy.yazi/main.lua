@@ -53,8 +53,9 @@ return {
 
 			info(urls[1])
 			-- copy command
-			local status, err = Command("cb"):arg("copy"):arg(urls):spawn():wait()
-			if status or status.success then
+			local status, err = Command("cb"):arg("copy"):arg(urls):status()
+
+			if status and status.success then
 				info("Succesfully copied " .. #urls .. " file(s) to system clipboard", 'info')
 			else
 				info(string.format( "Could not copy selected file(s) %s", status and status.code or err), 'error')
@@ -81,13 +82,12 @@ return {
 			if cbtype == 'Files' then -- if there are files in clipboard
 				-- overwrite even though there are same named files (by stderr(Command.PIPED))
 				-- FIXME: if there are same files, it must pop up menu
-				child, err = Command("cb"):arg("paste"):stderr(Command.PIPED):spawn()
-				output, err = child:wait()
+				local status, err3 = Command("cb"):arg("paste"):stderr(Command.PIPED):status()
 
-				if output or output.success then
+				if status and status.success then
 					info("Pasted " .. num_total .. " file(s) from Clipboard", 'info')
 				else
-					info(string.format( "Could not copy selected file(s) %s", output and output.code or err), 'error')
+					info(string.format( "Could not paste file(s) %s", status and status.code or err3), 'error')
 				end
 			else
 				local text = ya.clipboard() -- check system clipboard
@@ -118,10 +118,9 @@ return {
 				if cbtype == 'Image' then -- if there are image in clipboard
 					filepath = filepath .. '.png'
 					-- make image file from clipboard
-					child, err = Command("irfanview"):arg("/clippaste"):arg("/convert=" .. filepath):stderr(Command.PIPED):spawn()
-					output, err = child:wait()
-					if not (output or output.succes) then
-						info(string.format( "Could not paste %s", output and output.code or err), 'error')
+					local status, err3 = Command("irfanview"):arg("/clippaste"):arg("/convert=" .. filepath):stderr(Command.PIPED):status()
+					if not (status and status.success) then
+						info(string.format( "Could not paste %s", status and status.code or err3), 'error')
 					end
 				else -- if there are text in clipboard
 					filepath = Url(filepath .. '.txt')
