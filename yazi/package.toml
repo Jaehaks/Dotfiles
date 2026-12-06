@@ -1,7 +1,7 @@
 [[plugin.deps]]
 use = "yazi-rs/plugins:smart-filter"
-rev = "3d25b67"
-hash = "a0dbcfbe2b3d1050c5dabbae776ad03"
+rev = "97fc4fe"
+hash = "d6f7351ea25a43c9b5f4315fa1e23935"
 
 [[plugin.deps]]
 use = "h-hg/yamb"
@@ -35,8 +35,8 @@ hash = "682e8f7d6c3530d8eb42ff9d8f3fcad4"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:smart-enter"
-rev = "72f9e3c"
-hash = "b99cda925dfd7969cb888e086408decc"
+rev = "97fc4fe"
+hash = "187cc58ba7ac3befd49c342129e6f1b6"
 
 [flavor]
 deps = []
