@@ -26,6 +26,7 @@ set LF_CONFIG_HOME=%HOME%\.config\Dotfiles
 
 REM set yazi environment variables
 REM set "YAZI_FILE_ONE=C:\Program Files\Git\usr\bin\file.exe"
+set "YAZI_FILE_ONE=%USERPROFILE%\.config\installed\Git\usr\bin\file.exe"
 set "YAZI_CONFIG_HOME=%HOME%\.config\Dotfiles\yazi"
 
 REM set environment variables for z.lua
