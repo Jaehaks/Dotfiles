@@ -64,7 +64,8 @@ reveal = [ # if folder, open explorer current location
 extract = [
 	{ run = "ya pub extract --list %s", desc = "Extract here", for = "linux" },
 	# { run = 'bandizip bx -target:auto %*',   desc = "Extract here", for = "windows" },
-	{ run = '7z x -aoa -sccUTF-8 -o* %s', desc = "Extract here", for = "windows", block = true },
+	{ run = 'for %%a in (%s) do 7z x -aoa -sccUTF-8 -o* "%%~a" || pause', desc = "Extract here", for = "windows", block = true },
+	# Press <Enter> to extract selected all items instead of <l>
 ]
 download = [
 	{ run = "ya emit download --open %S", desc = "Download and open" },

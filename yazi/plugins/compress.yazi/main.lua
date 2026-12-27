@@ -1,5 +1,5 @@
 --- @since 26.9.1
---- requirements : 7zip-zstd
+--- requirements : 7zip (not zstd)
 
 ---@param items string|string[]
 local function info(items)
@@ -134,12 +134,12 @@ return {
 		local output, err = Command('7z')
 							:arg('a')         -- compression operation
 							:arg('-t7z')      -- for .7z
-							:arg('-sccUTF-8') -- for .7z
-							:arg('-m0=zstd')  -- compress algorithm is ZSTD (recent)
-							:arg('-mx=5')     -- compression level = 5(typical) : it's preset of other size option
+							:arg('-sccUTF-8') -- show non-english message properly in progress
+							:arg('-m0=lzma2') -- compress algorithm is LZMA2 (7z default, multi-thread)
+							:arg('-mx=1')     -- compression level = 1(fastest) : it's preset of other size option
 							:arg('-ms=on')    -- set solid mode (improve compression ratio)
 							:arg('-mmt=on')   -- set multi thread mode
-							:arg('-bsp1')     -- don't show process
+							:arg('-bsp1')     -- show progress ratio in stdout
 							:arg('-bso0')     -- don't show output
 							:arg('--')
 							:arg(archive_name .. '.7z')
@@ -162,3 +162,38 @@ return {
 		ya.emit('escape', {visual = true, select = true})
 	end
 }
+
+-- doc of 7zip
+-- -bs{o|e|p}{0|1|2} : 0(off) , 1(send to stdout), 2(send to stderr)
+-- 		-bso : show normal output message like result summation
+-- 		-bsp : show progress [%] and file name
+--
+--  For compression
+--  ┌────────────────────────┬──────────────────┬────────┐
+--  │ settings               │ compression time │ size   │
+--  ├────────────────────────┼──────────────────┼────────┤
+--  │ zstd -mx=5 (before)    │ 7~10s            │ 280 MB │
+--  ├────────────────────────┼──────────────────┼────────┤
+--  │ lzma2 -mx=1 (after)    │ 28~32s           │ 255 MB │
+--  ├────────────────────────┼──────────────────┼────────┤
+--  │ lzma2 -mx=3            │ 39s              │ 242 MB │
+--  ├────────────────────────┼──────────────────┼────────┤
+--  │ lzma2 -mx=5            │ 158s             │ 216 MB │
+--  ├────────────────────────┼──────────────────┼────────┤
+--  │ deflate -mx=1          │ 21s              │ 321 MB │
+--  ├────────────────────────┼──────────────────┼────────┤
+--  │ no compression -mx=0   │ 6s               │ 951 MB │
+--  └────────────────────────┴──────────────────┴────────┘
+-- For decompression
+--  ┌────────────────────────┬──────────────────┬─────────────────┐
+--  │ archive                │ decode only      │ extract to disk │
+--  ├────────────────────────┼──────────────────┼─────────────────┤
+--  │ zstd (7zip-zstd)       │ 3.0~3.2s         │ 7.3s            │
+--  ├────────────────────────┼──────────────────┼─────────────────┤
+--  │ lzma2 (standard 7zip)  │ 5.6s             │ 9.2~9.3s        │
+--  ├────────────────────────┼──────────────────┼─────────────────┤
+--  │ lzma2 (7zip-zstd)      │ 5.5~6.0s         │ 9.3~10.5s       │
+--  ├────────────────────────┼──────────────────┼─────────────────┤
+--  │ lzma2, 1 thread        │ 11.8~12.3s       │ 16.2~17.8s      │
+--  └────────────────────────┴──────────────────┴─────────────────┘
+
