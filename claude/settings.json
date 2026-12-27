@@ -14,9 +14,6 @@
 		  "Read(**/*.pfx)"
 	]
   },
-  "env": {
-	  "CLAUDE_CODE_TMPDIR": "~/Desktop/ClaudeTemp"
-  },
   "model": "opus",
   "modelSettings": {
     "claude-opus-5-5": {

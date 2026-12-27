@@ -5,6 +5,9 @@ chcp 65001 > nul 2>&1
 REM external editor for codex
 set "EDITOR=nvim"
 
+REM For claude code
+set "CLAUDE_CODE_TMPDIR=%USERPROFILE%\Documents\ClaudeTemp"
+
 REM clink library to load
 set "CLINK_PATH=%USERPROFILE%\.config\Dotfiles\clink\clink_libs"
 set "CLINK_PATH=%CLINK_PATH%;%USERPROFILE%\.config\Dotfiles\clink\clink_libs\clink-completions"
