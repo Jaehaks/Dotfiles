@@ -51,7 +51,6 @@ return {
 				return info("No file selected", 'warn')
 			end
 
-			info(urls[1])
 			-- copy command
 			local status, err = Command("cb"):arg("copy"):arg(urls):status()
 
